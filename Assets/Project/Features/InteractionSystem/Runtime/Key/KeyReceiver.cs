@@ -1,4 +1,5 @@
 using System;
+using CFD;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -42,6 +43,7 @@ namespace Project.InteractionSystem
 
 		public KeyData Key => _key;
 		public GameObject KeyReceiverGameObject => gameObject;
+		public GameObject InteractableGameObject => gameObject;
 
 		private Transform KeyPosition
 		{
@@ -114,8 +116,9 @@ namespace Project.InteractionSystem
 			return (nearest.Position, nearest.Rotation);
 		}
 
-		public bool Interact(GameObject whoIsInteracting, Vector3 position, Quaternion rotation)
+		public bool Interact(GameObject whoIsInteracting, Vector3 position, Quaternion rotation, out InteractionSettings? interactionSettings)
 		{
+			interactionSettings = null;
 			if (!CanInteract(whoIsInteracting, position, rotation))
 				return false;
 

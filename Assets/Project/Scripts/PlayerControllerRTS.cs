@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using Project.InteractionSystem;
 using UnityEngine;
@@ -16,12 +15,20 @@ namespace Project
 		[SerializeField] private InputActionReference _inputMove;
 		[SerializeField] private InputActionReference _inputInteract;
 		[SerializeField] private Transform _interactionPosition;
+		[SerializeField] private Animator _animator;
 		[Space]
 		[SerializeField] private UnityEvent _onInteractionSuccess;
 		[SerializeField] private UnityEvent _onInteractionFailure;
+		[SerializeField] private UnityEvent _onInteractionLock;
+		[SerializeField] private UnityEvent _onInteractionUnlock;
+		[SerializeField] private UnityEvent _onRootMotionEnabled;
+		[SerializeField] private UnityEvent _onRootMotionDisabled;
 
 		private RaycastHit _hit;
 		private Coroutine _interactWhenPossibleRoutine;
+		private bool _isLocked;
+		private bool _isRootMotionEnabled;
+		private IInteractable _lockedInteractable;
 
 		private Transform InteractionPosition
 		{
@@ -30,6 +37,30 @@ namespace Project
 				if (!_interactionPosition)
 					_interactionPosition = transform;
 				return _interactionPosition;
+			}
+		}
+
+		private bool IsLocked
+		{
+			get => _isLocked;
+			set
+			{
+				if (_isLocked == value) return;
+				_isLocked = value;
+				if (_isLocked) _onInteractionLock?.Invoke();
+				else _onInteractionUnlock?.Invoke();
+			}
+		}
+
+		private bool IsRootMotionEnabled
+		{
+			get => _isRootMotionEnabled;
+			set
+			{
+				if (_isRootMotionEnabled == value) return;
+				_isRootMotionEnabled = value;
+				if (_isRootMotionEnabled) _onRootMotionEnabled?.Invoke();
+				else _onRootMotionDisabled?.Invoke();
 			}
 		}
 
@@ -83,6 +114,17 @@ namespace Project
 
 			if (!_hit.transform.TryGetComponent(out IInteractable interactable)) return;
 
+			if (_lockedInteractable != null)
+			{
+				if (CanInteract(_lockedInteractable, out Transform toInteract))
+				{
+					bool interacted = _lockedInteractable.Interact(gameObject, toInteract.position, toInteract.rotation, out var settings);
+					CallbacksInteraction(interacted, _lockedInteractable, settings);
+					_lockedInteractable = null;
+				}
+				return;
+			}
+
 			_agent.ResetPath(); // Stop any previous movement
 
 			bool canInteract = CanInteract(interactable, out Transform whoCanInteract);
@@ -102,11 +144,27 @@ namespace Project
 				return;
 			}
 
-			CallbacksInteraction(interactable.Interact(gameObject, whoCanInteract.position, whoCanInteract.rotation));
+			bool couldInteract = interactable.Interact(gameObject, whoCanInteract.position, whoCanInteract.rotation, out var interactionSettings);
+			CallbacksInteraction(couldInteract, interactable, interactionSettings);
 		}
 
-		private void CallbacksInteraction(bool couldInteract)
+		private void CallbacksInteraction(bool couldInteract, IInteractable interactable, InteractionSettings? interactionSettings)
 		{
+			if (interactionSettings.HasValue)
+			{
+				IsLocked = interactionSettings.Value.Lock;
+				_lockedInteractable = IsLocked ? interactable : null;
+
+				if (interactionSettings.Value.AnimationData)
+				{
+					Debug.Log($"'{interactable.InteractableGameObject.name}' playing animation data '{interactionSettings.Value.AnimationData}'");
+					interactionSettings.Value.AnimationData.Apply(_animator);
+				}
+				if (interactionSettings.Value.Point)
+					SmoothPositionAndRotation(interactionSettings.Value.Point.Position, interactionSettings.Value.Point.Rotation);
+			}
+
+			// Interaction Events
 			if (couldInteract) _onInteractionSuccess?.Invoke();
 			else _onInteractionFailure?.Invoke();
 		}
@@ -118,10 +176,11 @@ namespace Project
 
 		private void Move(Ray ray)
 		{
+			if (IsLocked) return;
 			if (!Physics.Raycast(ray, out _hit, float.MaxValue, _layerMask)) return;
 			if (_hit.transform.TryGetComponent(out IInteractable _)) return;
 
-			_agent.SetDestination(_hit.point);
+			if (_agent.enabled) _agent.SetDestination(_hit.point);
 		}
 
 		private IEnumerator InteractWhenPossibleRoutine(IInteractable interactable)
@@ -160,7 +219,48 @@ namespace Project
 			_agent.ResetPath();
 			_agent.updateRotation = true;
 			_interactWhenPossibleRoutine = null;
-			CallbacksInteraction(interactable.Interact(gameObject, whoCanInteract.position, whoCanInteract.rotation));
+			bool couldInteract = interactable.Interact(gameObject, whoCanInteract.position, whoCanInteract.rotation, out var requiredAnimation);
+			CallbacksInteraction(couldInteract, interactable, requiredAnimation);
+		}
+
+		private Coroutine _smoothRoutine;
+		private void SmoothPositionAndRotation(Vector3 position, Quaternion rotation)
+		{
+			if (_smoothRoutine != null)
+				StopCoroutine(_smoothRoutine);
+			_smoothRoutine = StartCoroutine(Routine(position, rotation));
+
+			IEnumerator Routine(Vector3 position, Quaternion rotation)
+			{
+				const float smoothTime = .25f;
+				const float slerpTime = 2f;
+				const float totalTime = 2 * smoothTime;
+				float elapsedTime = 0;
+				Vector3 startPos = transform.position;
+				Vector3 currentVelocity = Vector3.zero;
+
+				Debug.Log($"starting smooth");
+				yield return new WaitForSeconds(1);
+				while (elapsedTime < totalTime)
+				{
+					//transform.SetPositionAndRotation(
+					//	position: Vector3.SmoothDamp(transform.position, position, ref currentVelocity, smoothTime * Time.deltaTime),
+					//	rotation: Quaternion.Slerp(transform.rotation, rotation, smoothTime * Time.deltaTime));
+
+					//transform.position = Vector3.Lerp(startPos, position, elapsedTime / smoothTime);
+					//transform.position = Vector3.Lerp(transform.position, position, elapsedTime / smoothTime);
+					transform.position = Vector3.SmoothDamp(transform.position, position, ref currentVelocity, smoothTime);
+
+					//transform.rotation = Quaternion.Slerp(transform.rotation, rotation, elapsedTime / slerpTime);
+
+					elapsedTime += Time.deltaTime;
+					//Debug.Log($"smooth {remainingTime}");
+					yield return null;
+				}
+
+				transform.SetPositionAndRotation(position, rotation);
+				Debug.Log($"ending smooth");
+			}
 		}
 
 		private bool CanInteract(IInteractable interactable, out Transform whoCanInteract)
@@ -179,6 +279,12 @@ namespace Project
 
 			whoCanInteract = null;
 			return false;
+		}
+
+		private void OnAnimatorMove()
+		{
+			if (!IsRootMotionEnabled) return;
+			_animator.ApplyBuiltinRootMotion();
 		}
 
 		public Vector3 dir;

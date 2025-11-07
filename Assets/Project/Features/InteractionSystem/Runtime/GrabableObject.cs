@@ -1,3 +1,4 @@
+using CFD;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -22,6 +23,7 @@ namespace Project.InteractionSystem
 
 		public SocketData SocketData => _socketDatas?[0];
 		public bool IsInteractionEnabled { get => _canInteract; set => _canInteract = value; }
+		public GameObject InteractableGameObject => gameObject;
 
 		#region IInteractable
 		public bool CanInteract(GameObject whoWantsToInteract, Vector3 position, Quaternion rotation)
@@ -42,8 +44,9 @@ namespace Project.InteractionSystem
 			return (transform.position, null);
 		}
 
-		public bool Interact(GameObject whoIsInteracting, Vector3 position, Quaternion rotation)
+		public bool Interact(GameObject whoIsInteracting, Vector3 position, Quaternion rotation, out InteractionSettings? interactionSettings)
 		{
+			interactionSettings = null;
 			if (!CanInteract(whoIsInteracting, position, rotation))
 			{
 				Debug.Log($"'{whoIsInteracting.name}' cannot interact '{name}'!", this);

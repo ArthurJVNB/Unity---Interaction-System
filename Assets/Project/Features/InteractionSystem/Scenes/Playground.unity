@@ -804,16 +804,20 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544,
         type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 1219537889}
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544,
+        type: 3}
+      insertIndex: 3
+      addedObject: {fileID: 1219537875}
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544,
+        type: 3}
       insertIndex: -1
       addedObject: {fileID: 1219537877}
     - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1219537876}
-    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1219537875}
     - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544,
         type: 3}
       insertIndex: -1
@@ -5259,6 +5263,7 @@ MonoBehaviour:
   _inputInteract: {fileID: -4645680994062395525, guid: 08a8924737421e14a908f28e441fd041,
     type: 3}
   _interactionPosition: {fileID: 1833753663}
+  _animator: {fileID: 1219537883}
   _onInteractionSuccess:
     m_PersistentCalls:
       m_Calls: []
@@ -5278,6 +5283,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _onInteractionLock:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1219537877}
+        m_TargetAssemblyTypeName: UnityEngine.AI.NavMeshAgent, UnityEngine
+        m_MethodName: ResetPath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _onInteractionUnlock:
+    m_PersistentCalls:
+      m_Calls: []
+  _onRootMotionEnabled:
+    m_PersistentCalls:
+      m_Calls: []
+  _onRootMotionDisabled:
+    m_PersistentCalls:
+      m_Calls: []
   dir: {x: 0, y: 0, z: 1}
   rot: {x: 0, y: 0, z: 0}
 --- !u!114 &1219537885
@@ -5298,6 +5327,78 @@ MonoBehaviour:
   _worldSocket: {fileID: 1446051384}
   _worldObjectsLimit: 1
   _worldObjectsSnaps: 1
+--- !u!143 &1219537888 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 4416926081852918491, guid: 64dce48905ffd9b4293e595fa6941544,
+    type: 3}
+  m_PrefabInstance: {fileID: 221474733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1219537889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219537871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fad06e51ab7d2843ac09afe3afefee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnRootMotionOn:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1219537888}
+        m_TargetAssemblyTypeName: UnityEngine.Collider, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1219537877}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnRootMotionOff:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1219537888}
+        m_TargetAssemblyTypeName: UnityEngine.Collider, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1219537877}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1001 &1221041499
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5608,6 +5709,53 @@ MonoBehaviour:
   m_Offset: {x: 0, y: 0, z: -1}
   m_ApplyAfter: 0
   m_PreserveComposition: 0
+--- !u!1 &1322496815
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1322496816}
+  - component: {fileID: 1322496817}
+  m_Layer: 0
+  m_Name: Sit Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1322496816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322496815}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1902257055}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
+--- !u!114 &1322496817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322496815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 839a9d4d52431d844a280d605b04d5ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _validDistance: 0.2
+  _validRotationAngleDif: 5
+  _useRotation: 1
 --- !u!1 &1340337346
 GameObject:
   m_ObjectHideFlags: 0
@@ -5633,13 +5781,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1340337346}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0000015422694, y: 0.70710677, z: 0.7071069, w: 0.0000015422703}
-  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalRotation: {x: 0.704078, y: -0.06537724, z: -0.06537724, w: 0.704078}
+  m_LocalPosition: {x: 0.023, y: 0.922, z: -0.011}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1902257055}
-  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 100.61, y: 90, z: 90}
 --- !u!114 &1340337348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5652,7 +5800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 839a9d4d52431d844a280d605b04d5ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _validDistance: 0.2
+  _validDistance: 0.05
   _validRotationAngleDif: 5
   _useRotation: 1
 --- !u!1 &1370637891
@@ -6352,6 +6500,18 @@ PrefabInstance:
       value: Chair
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 26860a6f791e14f468d4db7dd404e462, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 26860a6f791e14f468d4db7dd404e462, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 26860a6f791e14f468d4db7dd404e462, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 26860a6f791e14f468d4db7dd404e462, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.2000003
       objectReference: {fileID: 0}
@@ -6391,6 +6551,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 26860a6f791e14f468d4db7dd404e462, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2300000, guid: 26860a6f791e14f468d4db7dd404e462, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -6410,6 +6574,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1340337347}
+    - targetCorrespondingSourceObject: {fileID: 400000, guid: 26860a6f791e14f468d4db7dd404e462,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1322496816}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: 26860a6f791e14f468d4db7dd404e462,
         type: 3}
@@ -7547,7 +7715,7 @@ NavMeshObstacle:
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: -0.006, z: 0.712}
+  m_Center: {x: 0, y: -0.09, z: 0.712}
   m_TimeToStationary: 0.5
 --- !u!114 &1902257060
 MonoBehaviour:
@@ -7562,7 +7730,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _interactionPoint: {fileID: 1340337348}
+  _sitPoint: {fileID: 1322496817}
+  _sitAnimation: {fileID: 11400000, guid: 34158ed6aa91d534d934e03117666009, type: 2}
+  _getUpAnimation: {fileID: 11400000, guid: 93cd679658059c142a901c3e83f94530, type: 2}
   _canInteract: 1
+  _owner: {fileID: 0}
 --- !u!4 &1907683241 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3682205282157455302, guid: 64dce48905ffd9b4293e595fa6941544,
